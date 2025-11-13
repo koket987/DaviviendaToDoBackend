@@ -1,0 +1,139 @@
+# ============================================
+# BACKEND - Spring Boot / Maven
+# ============================================
+
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# Logs
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# ============================================
+# FRONTEND - React / Node.js
+# ============================================
+
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Production
+/build
+/dist
+
+# Misc
+.DS_Store
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test.local
+.env.production.local
+.env.production
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Webpack
+.cache/
+webpack-stats.json
+
+# ============================================
+# DOCKER
+# ============================================
+
+# Docker volumes
+mysql-data/
+
+# ============================================
+# DATABASE
+# ============================================
+
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# OS / EDITOR
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# ============================================
+# SEGURIDAD - NO SUBIR CREDENCIALES
+# ============================================
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Configuraciones locales
+application-local.properties
+application-local.yml
+
+# Certificados y llaves
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+
+# ============================================
+# TEMPORAL / CACHÉ
+# ============================================
+
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.mvn/timing.properties

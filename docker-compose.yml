@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  davivenda-mysql:
+    image: mysql:8.0
+    container_name: davivenda-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - davivenda-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+    command: --default-authentication-plugin=mysql_native_password
+
+  spring-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: davivenda-backend
+    depends_on:
+      davivenda-mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: davivenda-mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      ENTRA_TENANT_ID: ${ENTRA_TENANT_ID}
+      ENTRA_CLIENT_ID: ${ENTRA_CLIENT_ID}
+      ENTRA_BACKEND_CLIENT_ID: ${ENTRA_BACKEND_CLIENT_ID}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
+      SPRING_DATASOURCE_HIKARI_INITIALIZATION-FAIL-TIMEOUT: 60000
+      SPRING_DATASOURCE_HIKARI_CONNECTION-TIMEOUT: 30000
+    ports:
+      - "8080:8080"
+    networks:
+      - davivenda-network
+    restart: on-failure
+
+volumes:
+  mysql-data:
+
+networks:
+  davivenda-network:
+    driver: bridge

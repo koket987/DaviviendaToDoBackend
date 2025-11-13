@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: To-Do
+
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/davivenda_tareas?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${ENTRA_TENANT_ID}/v2.0
+          jwk-set-uri: https://login.microsoftonline.com/${ENTRA_TENANT_ID}/discovery/v2.0/keys
+
+server:
+  port: 8080
+
+entra:
+  tenant-id: ${ENTRA_TENANT_ID:deca26fd-d64e-49f4-95ed-87ecaf3e0e47}
+  client-id: ${ENTRA_CLIENT_ID:25d711d9-cc2d-44fe-a07b-084b33456ad5}
+  backend-client-id: ${ENTRA_BACKEND_CLIENT_ID:367cb4d7-b06d-4fa5-9dd5-fcb48ee748e8}
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+
+logging:
+  level:
+    co.davivenda: DEBUG
+    davivienda.co: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
